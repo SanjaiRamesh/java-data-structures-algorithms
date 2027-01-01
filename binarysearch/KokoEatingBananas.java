@@ -33,17 +33,14 @@ Space: O(1)
 public class KokoEatingBananas {
 
     static int minEatingSpeed(int[] piles, int h) {
-        if (h == 0 || piles.length == 0)
-            return -1;
-
         int low = 1;
         int high = findMax(piles);
-        int ans = 0;
+        int ans = high; // the biggest pile always works as a speed
 
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            long hours = hoursNeeded(piles, mid);
-            if (hours <= h) {
+            long hoursSpend = hoursNeeded(piles, mid);
+            if (hoursSpend <= h) {
                 ans = mid;
                 high = mid - 1;
             } else {
@@ -54,24 +51,23 @@ public class KokoEatingBananas {
     }
 
     static int findMax(int[] piles) {
-        int i = 1;
-        int max = piles[0];
-        while (i < piles.length) {
-            if (max < piles[i])
-                max = piles[i];
-            i++;
+        int temp = Integer.MIN_VALUE;
+        for (int i = 0; i < piles.length; i++) {
+            if (temp < piles[i])
+                temp = piles[i];
         }
-        return max;
+        return temp;
     }
 
     static long hoursNeeded(int[] piles, int speed) {
-        long hours = 0;
+        long ans = 0;
         for (int i = 0; i < piles.length; i++) {
-            hours += piles[i] / speed;
-            if (piles[i] % speed != 0)
-                hours += 1;
+            ans += piles[i] / speed;
+            if (piles[i] % speed > 0) {
+                ans += 1;
+            }
         }
-        return hours;
+        return ans;
     }
 
     public static void main(String[] args) {
